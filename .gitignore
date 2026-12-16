@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+db.sqlite3
+frontend/node_modules/
+frontend/dist/
+staticfiles/
+.env
+.dev-konta.txt
+.pytest_cache/
+.hypothesis/
+.remember/
+deploy/backups/
+deploy/cloudflared/
+# dane klientów
+wejscie/
+# dokumentacja wewnętrzna: zostaje w folderze projektu
+HANDOFF.md
+SUMMARY.md
+docs-weryfikacja.md
+docs/
+# wewnętrzna instrukcja serwerów
+deploy/PROXMOX.md

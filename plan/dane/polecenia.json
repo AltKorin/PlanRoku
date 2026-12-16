@@ -1,0 +1,37 @@
+{
+  "_opis": "Gotowe polecenia do AI. {pola} uzupełnia plan/polecenia.py.",
+  "publikacja": [
+    "Napisz {format} na Facebooka i Instagram.",
+    "",
+    "Firma: {firma}",
+    "Temat publikacji: {temat}",
+    "Data publikacji: {data}",
+    "",
+    "To jest pewne i tylko tego możesz użyć:",
+    "{fakty}",
+    "",
+    "{braki}",
+    "Zasady:",
+    "1. W pierwszym zdaniu powiedz, co gość dostanie i kiedy.",
+    "2. Pisz o tym, co przed nami, nie o tym, co było.",
+    "3. Pokaż rozwiązanie. Nie zaczynaj od problemu i nie strasz.",
+    "4. Nie dopisuj niczego, czego nie ma na liście. Żadnych „najlepszych w regionie” ani „ostatnich miejsc” bez liczby.",
+    "5. Zakończ jedną prośbą: telefon, wiadomość albo rezerwacja.",
+    "6. Daj trzy wersje: krótką, zwykłą i z pytaniem do czytelnika. Bez emotikonów na początku zdań."
+  ],
+  "wyniki": [
+    "Oto wyniki publikacji ({okres}). Kolumny: data, temat, format, zasięg, wysłania i zapisania, na 100 osób, telefony i wiadomości.",
+    "",
+    "{tabela}",
+    "",
+    "Firma: {firma}",
+    "",
+    "1. Wskaż 2 tematy do powtórzenia, 1 do poprawy i 1 do odpuszczenia. Przy każdym podaj liczbę, z której to wynika.",
+    "2. Jeśli danych jest za mało na wniosek, napisz to wprost. Nie zgaduj przyczyn.",
+    "3. Ułóż 12 publikacji na następny miesiąc pod te terminy:",
+    "{terminy}",
+    "",
+    "Mamy na pewno: {co_mamy}",
+    "Nie dopisuj niczego, czego nie ma na tej liście. Pisz o tym, co klient dostanie i kiedy."
+  ]
+}

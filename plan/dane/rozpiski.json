@@ -1,0 +1,42 @@
+{
+  "_opis": "Publikacje liczone wstecz od daty akcji (dzien = ile dni od początku akcji). Źródło: szkolenia.sudomie.pl/statystyki-i-plan-roku/, „Plan od daty wstecz”. \"po\": true = liczone od końca akcji.",
+  "swieto": {
+    "nazwa": "Święto z obiadem lub kolacją (3 tygodnie)",
+    "publikacje": [
+      {"dzien": -21, "format": "post", "temat": "Zapowiedź: menu, cena, godziny, telefon"},
+      {"dzien": -14, "format": "rolka", "temat": "Kulisy: przygotowania w kuchni"},
+      {"dzien": -7, "format": "relacja", "temat": "Które godziny są jeszcze wolne"},
+      {"dzien": -3, "format": "post", "temat": "Przypomnienie z prawdziwą liczbą miejsc"},
+      {"dzien": 1, "po": true, "format": "post", "temat": "Jedno zdjęcie i zaproszenie na następny termin"}
+    ]
+  },
+  "zamowienia": {
+    "nazwa": "Zamówienia świąteczne, Sylwester, bal (8 tygodni)",
+    "publikacje": [
+      {"dzien": -56, "format": "post", "temat": "Zapowiedź: co, kiedy, za ile"},
+      {"dzien": -42, "format": "karuzela", "temat": "Co dokładnie jest w cenie"},
+      {"dzien": -28, "format": "rolka", "temat": "Kulisy: jak to powstaje"},
+      {"dzien": -21, "format": "post", "temat": "Odpowiedzi na najczęstsze pytania"},
+      {"dzien": -14, "format": "relacja", "temat": "Ile miejsc naprawdę zostało"},
+      {"dzien": -7, "format": "post", "temat": "Ostatni tydzień zapisów"},
+      {"dzien": 1, "po": true, "format": "post", "temat": "Jedno zdjęcie i zaproszenie na następny termin"}
+    ]
+  },
+  "przyjecia": {
+    "nazwa": "Komunie, wesela, firmowe wigilie (kilka miesięcy)",
+    "publikacje": [
+      {"dzien": -100, "format": "post", "temat": "Wolne terminy sali i menu"},
+      {"dzien": -80, "format": "karuzela", "temat": "Jak wygląda nakryta sala"},
+      {"dzien": -60, "format": "post", "temat": "Przykładowe menu z ceną"},
+      {"dzien": -40, "format": "rolka", "temat": "Kto i jak przygotowuje przyjęcie"},
+      {"dzien": -21, "format": "relacja", "temat": "Ostatnie wolne terminy"}
+    ]
+  },
+  "weekend": {
+    "nazwa": "Zwykły weekend (5 dni)",
+    "publikacje": [
+      {"dzien": -5, "format": "post", "temat": "Zapowiedź: co, kiedy, za ile"},
+      {"dzien": -2, "format": "relacja", "temat": "Ile miejsc zostało i jak zarezerwować"}
+    ]
+  }
+}

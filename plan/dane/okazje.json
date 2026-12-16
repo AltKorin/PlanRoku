@@ -1,0 +1,26 @@
+{
+  "_opis": "Zestawy typowych okazji. Reguła daty: \"MM-DD\" (stała), \"wielkanoc+N\" / \"wielkanoc-N\" (dni od Niedzieli Wielkanocnej). \"do\" opcjonalne. Nowa branża = nowy zestaw tutaj.",
+  "restauracja": {
+    "nazwa": "Restauracja",
+    "okazje": [
+      {"nazwa": "Tłusty czwartek", "od": "wielkanoc-52"},
+      {"nazwa": "Ostatnia sobota karnawału", "od": "wielkanoc-50"},
+      {"nazwa": "Walentynki", "od": "02-14"},
+      {"nazwa": "Dzień Kobiet", "od": "03-08"},
+      {"nazwa": "Wielkanoc", "od": "wielkanoc+0", "do": "wielkanoc+1"},
+      {"nazwa": "Majówka", "od": "05-01", "do": "05-03"},
+      {"nazwa": "Komunie", "od": "05-01", "do": "05-31", "data_pewna": false, "uwagi": "Sprawdź daty w okolicznych parafiach"},
+      {"nazwa": "Dzień Matki", "od": "05-26"},
+      {"nazwa": "Boże Ciało", "od": "wielkanoc+60"},
+      {"nazwa": "Dzień Dziecka", "od": "06-01"},
+      {"nazwa": "Dzień Ojca", "od": "06-23"},
+      {"nazwa": "15 sierpnia", "od": "08-15"},
+      {"nazwa": "11 listopada", "od": "11-11"},
+      {"nazwa": "Andrzejki", "od": "11-29"},
+      {"nazwa": "Mikołajki", "od": "12-06"},
+      {"nazwa": "Firmowe wigilie", "od": "12-01", "do": "12-21"},
+      {"nazwa": "Boże Narodzenie", "od": "12-24", "do": "12-26"},
+      {"nazwa": "Sylwester", "od": "12-31"}
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "@fontsource-variable/gabarito";
+@import "@fontsource-variable/figtree";
+
+/* Słownik Kolorów #189, s. 122 (Venice Green + Lemon Yellow + Deep Slate Olive). Kolor niesie znaczenie:
+   żółty = czeka na decyzję, turkus = robimy, oliwka = działanie. Uzasadnienie: docs/superpowers/specs/ */
+:root {
+  --radius: 0.75rem;
+  --background: #f2f5f1;
+  --foreground: #20241c;
+  --card: #ffffff;
+  --card-foreground: #20241c;
+  --popover: #ffffff;
+  --popover-foreground: #20241c;
+  --primary: #20241c;
+  --primary-foreground: #ffffff;
+  --secondary: #d9f1f2;
+  --secondary-foreground: #20241c;
+  --muted: #e6ebe4;
+  --muted-foreground: #565c50;
+  --accent: #d9f1f2;
+  --accent-foreground: #20241c;
+  --destructive: #b3261e;
+  --border: #d6dcd2;
+  --input: #7b8274;
+  --ring: #0f6e77;
+  --turkus: #5cc3cb;
+  --turkus-tekst: #0f6e77;
+  --zolc: #f2e11a;
+  --zolc-tekst: #5c5300;
+  --zolc-tlo: #fbf7c4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-turkus: var(--turkus);
+  --color-turkus-tekst: var(--turkus-tekst);
+  --font-tytul: "Gabarito Variable", system-ui, sans-serif;
+  --color-zolc: var(--zolc);
+  --color-zolc-tekst: var(--zolc-tekst);
+  --color-zolc-tlo: var(--zolc-tlo);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; font-family: "Figtree Variable", system-ui, sans-serif; }
+  h1, h2, h3 { text-wrap: balance; font-family: var(--font-tytul); }
+  /* 16 px w polach: iPhone nie przybliża ekranu po dotknięciu pola */
+  input, select, textarea { font-size: max(1rem, 16px) !important; }
+  input:user-invalid, textarea:user-invalid, select:user-invalid { border-color: var(--destructive); }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--turkus-tekst); width: 1.25rem; height: 1.25rem; flex: none; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+}
+
+/* cele dotyku na telefonie */
+@media (pointer: coarse) {
+  [data-slot="button"], [data-slot="input"], select { min-height: 44px; }
+}
+
+/* oś roku: kolumna nazw + 12 miesięcy */
+.os { display: grid; grid-template-columns: minmax(0, 17rem) 1fr; column-gap: 1rem; }
+.os-tlo { background-image: linear-gradient(to right, var(--border) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+
+/* okładka publikacji: kolor mówi, jaki to format */
+.okladka { --tlo: var(--turkus); --napis: var(--foreground); background: var(--tlo); color: var(--napis); }
+.okladka[data-format="rolka"] { --tlo: var(--foreground); --napis: #fff; }
+.okladka[data-format="relacja"] { --tlo: var(--zolc); }
+.okladka[data-format="karuzela"] { --tlo: #b9d48b; }
+.okladka[data-format="grafika"] { --tlo: #f4b9a7; }
+/* bez decyzji „robimy” okładka jest tylko konturem: jeszcze nie ma czego wrzucać */
+.okladka[data-czeka="true"] { background: var(--card); color: var(--foreground); box-shadow: inset 0 0 0 3px var(--tlo); }
+
+.relacje { display: flex; gap: 1rem; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; padding: 0.375rem; margin-inline: -0.375rem; }
+.relacje > * { scroll-snap-align: start; flex: none; }
+.dolny-pasek { padding-bottom: env(safe-area-inset-bottom); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wjazd { animation: wjazd 0.28s cubic-bezier(0.2, 0.8, 0.3, 1); }
+  @keyframes wjazd { from { transform: translateX(2.5rem); opacity: 0; } }
+}
