@@ -36,7 +36,7 @@ def test_mail_raz_w_tygodniu_tylko_o_swojej_firmie(firma, user):
     wyslij(); wyslij()
     assert len(mail.outbox) == 1
     m = mail.outbox[0]
-    assert m.to == ["ola@example.com"] and "Andrzejki" in m.body and "no-reply@sudomie.pl" in m.from_email
+    assert m.to == ["ola@example.com"] and "Andrzejki" in m.body
 
 
 def test_wylaczone_i_bez_adresu(firma, user):

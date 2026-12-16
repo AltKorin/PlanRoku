@@ -1,8 +1,11 @@
+import secrets
 from datetime import date
 
 from django.contrib.auth.models import User
 
 from plan.models import Akcja, Czlonek, Firma
+
+HASLO = secrets.token_urlsafe(16)  # losowe, żeby skanery sekretów nie brały go za prawdziwe
 
 
 def nowa_firma(nazwa="Karczma Testowa", **kw):
@@ -15,6 +18,6 @@ def nowa_akcja(firma, **kw):
 
 
 def prowadzacy(firma, login="ola"):
-    u = User.objects.create_user(login, f"{login}@example.com", "haslo-testowe-123", first_name=login.capitalize())
+    u = User.objects.create_user(login, f"{login}@example.com", HASLO, first_name=login.capitalize())
     Czlonek.objects.create(user=u, firma=firma)
     return u

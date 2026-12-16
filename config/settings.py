@@ -149,13 +149,13 @@ DNI_DO_WYNIKOW = int(env("DNI_DO_WYNIKOW", "7"))
 DNI_PAMIETANIA_WYNIKOW = int(env("DNI_PAMIETANIA_WYNIKOW", "60"))
 DNI_DECYZJI_DOMYSLNIE = int(env("DNI_DECYZJI_DOMYSLNIE", "30"))
 
-# Poczta: no-reply@sudomie.pl. Bez hasła maile idą do konsoli (dev), na produkcji komenda odmawia wysyłki.
+# Poczta: wartości z .env. Bez hasła maile idą do konsoli (dev), na produkcji komenda odmawia wysyłki.
 ADRES_PUBLICZNY = env("ADRES_PUBLICZNY", "http://localhost:8000").rstrip("/")
 POCZTA_HASLO = env("EMAIL_HOST_PASSWORD")
 POCZTA_GOTOWA = bool(POCZTA_HASLO) or DEBUG
 MAILERS = {"default": {
     "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
-    "OPTIONS": {"host": env("EMAIL_HOST", "mail.sudomie.pl"), "port": int(env("EMAIL_PORT", "465")), "use_ssl": True,
-                "username": env("EMAIL_HOST_USER", "no-reply@sudomie.pl"), "password": POCZTA_HASLO, "timeout": 20},
+    "OPTIONS": {"host": env("EMAIL_HOST"), "port": int(env("EMAIL_PORT", "465")), "use_ssl": True,
+                "username": env("EMAIL_HOST_USER"), "password": POCZTA_HASLO, "timeout": 20},
 } if POCZTA_HASLO else {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
-DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "Plan roku <no-reply@sudomie.pl>")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "Plan roku <no-reply@example.com>")

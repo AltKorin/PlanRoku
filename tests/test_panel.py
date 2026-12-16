@@ -8,7 +8,7 @@ from django.utils import timezone
 from core_audit.models import LoginEvent
 from plan import uslugi
 from plan.models import OPUBLIKOWANA, ROBIMY, Akcja, LinkDecyzji, Okazja, Publikacja
-from tests_pomoc import nowa_akcja, nowa_firma, prowadzacy
+from tests_pomoc import HASLO, nowa_akcja, nowa_firma, prowadzacy
 
 AKCJA = {"nazwa": "Kolacja dla dwojga", "od": "2027-02-14", "cena": "199 zł", "miejsca": 20}
 BEZ_LOGOWANIA = {"zdrowie/", "robots.txt", "logowanie/", "wyloguj/", "d/<str:token>/"}
@@ -170,7 +170,7 @@ def test_logowanie_zapisuje_zdarzenia_i_nie_przekierowuje_na_zewnatrz(client, us
     from conftest import Panel
     p = Panel(client)
     p.wyslij("/logowanie/", {"login": "ola", "haslo": "zle"})
-    r = p.wyslij("/logowanie/?next=https://zly.example/", {"login": "ola", "haslo": "haslo-testowe-123"})
+    r = p.wyslij("/logowanie/?next=https://zly.example/", {"login": "ola", "haslo": HASLO})
     assert r.url == "/" and list(LoginEvent.objects.values_list("event_type", flat=True).order_by("id")) == ["failed", "login"]
 
 
